@@ -32,23 +32,25 @@
       {
 
         flake = {
-      nixosModules = {
-        zfsRoot = import ./mod/zfs.nix;
-        kernel = import ./mod/kernel.nix;
-        default =
-        { ... }:
-        {
-          imports = [
-            inputs.home-manager.nixosModules.default
-            inputs.nginx-vhost-defaults.nixosModules.default
-            inputs.wireguard-networks.nixosModules.default
+          nixosModules = {
+            zfsRoot = import ./mod/zfs.nix;
+            kernel = import ./mod/kernel.nix;
+            util = import ./mod/util.nix;
+            default =
+              { ... }:
+              {
+                imports = [
+                  inputs.home-manager.nixosModules.default
+                  inputs.nginx-vhost-defaults.nixosModules.default
+                  inputs.wireguard-networks.nixosModules.default
 
-            self.nixosModules.kernel
+                  self.nixosModules.kernel
+                  self.nixosModules.util
 
-            ./nixos-module.nix
-          ];
-        };
-      };
+                  ./nixos-module.nix
+                ];
+              };
+          };
         };
         systems = [ "x86_64-linux" ];
         perSystem =
