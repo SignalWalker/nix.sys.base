@@ -61,11 +61,11 @@
         "ai-robots-txt": "ai-robots-txt"
       },
       "locked": {
-        "lastModified": 1797215862,
+        "lastModified": 1797216053,
         "narHash": "sha256-s+XYPtR5rZM/9L3WdkDJOlv+tf9Y3f+O0n1Pc9Fcgws=",
         "owner": "SignalWalker",
         "repo": "nix.nginx.vhost-defaults",
-        "rev": "b0bbfd4d3a2f448a2386f32f1225bda69b8aca4a",
+        "rev": "2f8b96fc0975e93c965126e3156b19efcbb738a7",
         "type": "github"
       },
       "original": {
