@@ -17,6 +17,7 @@
     wireguard-networks = {
       url = "github:SignalWalker/nix.net.wireguard";
     };
+
     # nix-mineral = {
     #   url = "github:cynicsketch/nix-mineral";
     #   flake = false;
@@ -36,6 +37,9 @@
             zfsRoot = import ./mod/zfs.nix;
             kernel = import ./mod/kernel.nix;
             util = import ./mod/util.nix;
+            btrfsRoot = import ./mod/btrfs-root.nix;
+            impermanence = import ./mod/impermanence.nix;
+            tuigreet = import ./mod/tuigreet.nix;
             default =
               { ... }:
               {
