@@ -12,7 +12,7 @@ in
     environment.systemPackages = [ pkgs.wireguard-tools ];
 
     security.nix-secrets.secrets = {
-      "wireguard/gossipSecret" = {
+      "base/wireguard/gossipSecret" = {
         recipients = [
           "artemis"
           "terra"
@@ -23,7 +23,7 @@ in
 
     services.wgautomesh = {
       enable = true;
-      gossipSecretFile = config.age.secrets.gossipSecret.path;
+      gossipSecretFile = config.security.nix-secrets.secrets."base/wireguard/gossipSecret".path;
       logLevel = "debug";
       settings = {
         gossip_port = 1666;
