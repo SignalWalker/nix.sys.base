@@ -12,6 +12,11 @@ in
     environment.systemPackages = [ pkgs.wireguard-tools ];
 
     security.nix-secrets.secrets = {
+      "base/wireguard/wg-signal/presharedKey" = {
+        generator = "wireguard";
+        owner = "systemd-network";
+        group = "systemd-network";
+      };
       "base/wireguard/gossipSecret" = {
         generator = "wireguard";
         recipients = [

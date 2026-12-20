@@ -214,203 +214,218 @@ in
   };
   disabledModules = [ ];
   imports = [ ];
-  config = lib.mkMerge [
-    {
-      signal.machines =
-        let
-          prefix = {
-            v4 = "172.24.86";
-            v6 = "fd24:fad3:8246";
+  config =
+    let
+      secrets = config.security.nix-secrets.secrets;
+    in
+    lib.mkMerge [
+      {
+        security.nix-secrets.secrets = {
+          "base/wireguard/wg-signal/presharedKey" = {
+            generator = "wireguard";
+            owner = "systemd-network";
+            group = "systemd-network";
           };
-          genAddrs = index: [
-            "${prefix.v4}.${toString index}/32"
-            "${prefix.v6}::${toString index}/128"
-          ];
-          port = toString wg-signal.netdev.port;
-
-          nixPubKeys = config.users.users.ash.openssh.authorizedKeys.keys ++ [
-            # hermes
-            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMXpbIhM+om7k2fjbyFAaMlnhRRbTlgIsTe+XkCTvJT6 ash@ashwalker"
-          ];
-        in
-        {
-          "terra" = {
-            wireguard = {
-              publicKey = "kFTqdNZD4LieJ+05tsELgTmAmFukny/6fzCHjixbEGc=";
-              allowedIps = genAddrs 1;
-              endpoint = "home.ashwalker.net:${port}";
+        };
+      }
+      {
+        signal.machines =
+          let
+            prefix = {
+              v4 = "172.24.86";
+              v6 = "fd24:fad3:8246";
             };
-            nix = {
-              serve = {
-                enable = false;
-                # protocol = "http";
-                # fqdn = "nix-cache.terra.ashwalker.net";
-                fqdn = "terra.ashwalker.net";
-                publicKey = "terra.ashwalker.net-1:36mAK7UNh8BAy5LkvMCtzbWpdfkvmPP6W/PhaidB6bY=";
-                authorizedKeys = nixPubKeys;
-                priority = 0;
-                extraOptions = {
-                  "max-connections" = toString 8;
+            genAddrs = index: [
+              "${prefix.v4}.${toString index}/32"
+              "${prefix.v6}::${toString index}/128"
+            ];
+            port = toString wg-signal.netdev.port;
+
+            nixPubKeys = config.users.users.ash.openssh.authorizedKeys.keys ++ [
+              # hermes
+              "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMXpbIhM+om7k2fjbyFAaMlnhRRbTlgIsTe+XkCTvJT6 ash@ashwalker"
+            ];
+          in
+          {
+            "terra" = {
+              wireguard = {
+                publicKey = "kFTqdNZD4LieJ+05tsELgTmAmFukny/6fzCHjixbEGc=";
+                allowedIps = genAddrs 1;
+                endpoint = "home.ashwalker.net:${port}";
+              };
+              nix = {
+                serve = {
+                  enable = false;
+                  # protocol = "http";
+                  # fqdn = "nix-cache.terra.ashwalker.net";
+                  fqdn = "terra.ashwalker.net";
+                  publicKey = "terra.ashwalker.net-1:36mAK7UNh8BAy5LkvMCtzbWpdfkvmPP6W/PhaidB6bY=";
+                  authorizedKeys = nixPubKeys;
+                  priority = 0;
+                  extraOptions = {
+                    "max-connections" = toString 8;
+                  };
+                };
+                build = {
+                  enable = false;
+                  authorizedKeys = nixPubKeys;
+                  fqdn = "terra.ashwalker.net";
+                  systems = [ "x86_64-linux" ];
+                  supportedFeatures = [
+                    "nixos-test"
+                    "benchmark"
+                    "big-parallel"
+                    "uid-range"
+                    "kvm"
+                  ];
+                  maxJobs = 8;
+                  speedFactor = 1;
                 };
               };
-              build = {
-                enable = false;
-                authorizedKeys = nixPubKeys;
-                fqdn = "terra.ashwalker.net";
-                systems = [ "x86_64-linux" ];
-                supportedFeatures = [
-                  "nixos-test"
-                  "benchmark"
-                  "big-parallel"
-                  "uid-range"
-                  "kvm"
-                ];
-                maxJobs = 8;
-                speedFactor = 1;
+            };
+            "artemis" = {
+              wireguard = {
+                publicKey = "32SABdZ763omOzncqti46Zk6nL1vb9zJfDyAyc3TF0U=";
+                allowedIps = genAddrs 2;
+                # endpoint = "artemis.ashwalker.net:${port}";
+              };
+              nix = {
+                # serve.enable = true;
               };
             };
-          };
-          "artemis" = {
-            wireguard = {
-              publicKey = "32SABdZ763omOzncqti46Zk6nL1vb9zJfDyAyc3TF0U=";
-              allowedIps = genAddrs 2;
-              # endpoint = "artemis.ashwalker.net:${port}";
+            "hermes" = {
+              wireguard = {
+                publicKey = "M3JCNlkuuhgYFN1I+JxRgBVRYjokfH+yW2PIbZBArho=";
+                allowedIps = genAddrs 3;
+                endpoint = "ashwalker.net:${port}";
+              };
             };
-            nix = {
-              # serve.enable = true;
-            };
+            # "melia" = {
+            #   wireguard = {
+            #     publicKey = "SV0jYWwuDPrpladkUhATrqbB7Y4585ZABo0YM/fKvDQ=";
+            #     allowedIps = genAddrs 4;
+            #     # endpoint = "melia.ashwalker.net:${port}";
+            #   };
+            # };
           };
-          "hermes" = {
-            wireguard = {
-              publicKey = "M3JCNlkuuhgYFN1I+JxRgBVRYjokfH+yW2PIbZBArho=";
-              allowedIps = genAddrs 3;
-              endpoint = "ashwalker.net:${port}";
-            };
+        networking.wireguard.networks."wg-signal" = {
+          enable = wg-signal ? privateKeyFile;
+          # TODO :: enable
+          # presharedKeyFile = secrets."hermes/wireguard/wg-signal/presharedKey".path;
+          netdev = {
+            port = 51860;
+            openFirewall = true;
           };
-          # "melia" = {
-          #   wireguard = {
-          #     publicKey = "SV0jYWwuDPrpladkUhATrqbB7Y4585ZABo0YM/fKvDQ=";
-          #     allowedIps = genAddrs 4;
-          #     # endpoint = "melia.ashwalker.net:${port}";
-          #   };
-          # };
-        };
-      networking.wireguard.networks."wg-signal" = {
-        enable = wg-signal ? privateKeyFile;
-        netdev = {
-          port = 51860;
-          openFirewall = true;
-        };
-        network = {
-          addresses = map (addr: toString addr) (local.wireguard.addresses or [ ]);
-          dns = [
-            "172.24.86.1"
-            "fd24:fad3:8246::1"
-          ];
-          domains = [
-            # "~home.ashwalker.net"
-          ]
-          ++ (map (mcn: "~${mcn}.ashwalker.net") (attrNames machines));
-        };
-        peers = foldl' (
-          peers: name:
-          let
-            mcn = machines.${name};
-          in
-          if name == config.signal.machine.signalName then
-            peers
-          else
-            (
+          network = {
+            addresses = map (addr: toString addr) (local.wireguard.addresses or [ ]);
+            dns = [
+              "172.24.86.1"
+              "fd24:fad3:8246::1"
+            ];
+            domains = [
+              # "~home.ashwalker.net"
+            ]
+            ++ (map (mcn: "~${mcn}.ashwalker.net") (attrNames machines));
+          };
+          peers = foldl' (
+            peers: name:
+            let
+              mcn = machines.${name};
+            in
+            if name == config.signal.machine.signalName then
               peers
-              ++ [
-                {
-                  inherit (mcn.wireguard) publicKey endpoint;
-                  allowedIps = map (addr: toString addr) mcn.wireguard.allowedIps;
-                }
-              ]
-            )
-        ) [ ] (attrNames machines);
-      };
-      networking.firewall.trustedInterfaces = [ "wg-signal" ];
-      nix = foldl' (
-        acc: remote:
-        let
-          build = remote.nix.build;
-          serve = remote.nix.serve;
-
-          res =
-            if build.enable then
-              {
-                distributedBuilds = true; # FIX :: this is usually too slow to be worth it
-                buildMachines = [
-                  {
-                    hostName = build.fqdn;
-                    protocol = "ssh-ng";
-                    sshUser = build.user;
-                    inherit (build)
-                      maxJobs
-                      supportedFeatures
-                      systems
-                      speedFactor
-                      sshKey
-                      ;
-                  }
-                ];
-                settings =
-                  if serve.enable then
-                    let
-                      opts = serve.extraOptions // {
-                        inherit (serve) priority;
-                      };
-                    in
-                    {
-                      substituters = (acc.settings.substituters or [ ]) ++ [
-                        "${serve.protocol}://${serve.fqdn}" # + "?" + (std.concatStringsSep "&" (map (name: "${name}=${toString opts.${name}}") (attrNames opts))))
-                      ];
-                      trusted-public-keys = (acc.settings.trusted-public-keys or [ ]) ++ [ serve.publicKey ];
-                    }
-                  else
-                    { };
-              }
             else
-              { };
+              (
+                peers
+                ++ [
+                  {
+                    inherit (mcn.wireguard) publicKey endpoint;
+                    allowedIps = map (addr: toString addr) mcn.wireguard.allowedIps;
+                  }
+                ]
+              )
+          ) [ ] (attrNames machines);
+        };
+        networking.firewall.trustedInterfaces = [ "wg-signal" ];
+        nix = foldl' (
+          acc: remote:
+          let
+            build = remote.nix.build;
+            serve = remote.nix.serve;
+
+            res =
+              if build.enable then
+                {
+                  distributedBuilds = true; # FIX :: this is usually too slow to be worth it
+                  buildMachines = [
+                    {
+                      hostName = build.fqdn;
+                      protocol = "ssh-ng";
+                      sshUser = build.user;
+                      inherit (build)
+                        maxJobs
+                        supportedFeatures
+                        systems
+                        speedFactor
+                        sshKey
+                        ;
+                    }
+                  ];
+                  settings =
+                    if serve.enable then
+                      let
+                        opts = serve.extraOptions // {
+                          inherit (serve) priority;
+                        };
+                      in
+                      {
+                        substituters = (acc.settings.substituters or [ ]) ++ [
+                          "${serve.protocol}://${serve.fqdn}" # + "?" + (std.concatStringsSep "&" (map (name: "${name}=${toString opts.${name}}") (attrNames opts))))
+                        ];
+                        trusted-public-keys = (acc.settings.trusted-public-keys or [ ]) ++ [ serve.publicKey ];
+                      }
+                    else
+                      { };
+                }
+              else
+                { };
+          in
+          std.recursiveUpdate acc res
+        ) { } remoteMachines;
+      }
+      # if this is a build machine
+      (lib.mkIf (local.nix.build.enable or false) (
+        let
+          build = local.nix.build;
         in
-        std.recursiveUpdate acc res
-      ) { } remoteMachines;
-    }
-    # if this is a build machine
-    (lib.mkIf (local.nix.build.enable or false) (
-      let
-        build = local.nix.build;
-      in
-      {
-        users.users.${build.user} = {
-          description = "Nix remote builder";
-          isSystemUser = true;
-          createHome = true;
-          home = "/var/lib/${build.user}";
-          homeMode = "740";
-          shell = pkgs.bash;
-          openssh.authorizedKeys.keys = build.authorizedKeys;
-          group = build.group;
-        };
-        users.groups.${build.group} = { };
-        nix.settings.trusted-users = [ build.user ];
-      }
-    ))
-    (lib.mkIf (local.nix.serve.enable or false) (
-      let
-        serve = local.nix.serve;
-      in
-      {
-        nix.sshServe = lib.mkIf (serve.protocol == "ssh" || serve.protocol == "ssh-ng") {
-          enable = true;
-          keys = serve.authorizedKeys;
-          protocol = serve.protocol;
-          write = true;
-        };
-      }
-    ))
-  ];
+        {
+          users.users.${build.user} = {
+            description = "Nix remote builder";
+            isSystemUser = true;
+            createHome = true;
+            home = "/var/lib/${build.user}";
+            homeMode = "740";
+            shell = pkgs.bash;
+            openssh.authorizedKeys.keys = build.authorizedKeys;
+            group = build.group;
+          };
+          users.groups.${build.group} = { };
+          nix.settings.trusted-users = [ build.user ];
+        }
+      ))
+      (lib.mkIf (local.nix.serve.enable or false) (
+        let
+          serve = local.nix.serve;
+        in
+        {
+          nix.sshServe = lib.mkIf (serve.protocol == "ssh" || serve.protocol == "ssh-ng") {
+            enable = true;
+            keys = serve.authorizedKeys;
+            protocol = serve.protocol;
+            write = true;
+          };
+        }
+      ))
+    ];
   meta = { };
 }
