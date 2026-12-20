@@ -16,6 +16,22 @@
         "type": "github"
       }
     },
+    "ash-secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797745145,
+        "narHash": "sha256-VTLvOVzjqkccVEB6//kcPr9gAe5ppUvv3XPwqxEpues=",
+        "owner": "signalwalker",
+        "repo": "nix.secrets",
+        "rev": "0feda5e0d4a860c4fae7e0b3a0e8df2260f14644",
+        "type": "github"
+      },
+      "original": {
+        "owner": "signalwalker",
+        "repo": "nix.secrets",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -112,6 +128,7 @@
     },
     "root": {
       "inputs": {
+        "ash-secrets": "ash-secrets",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "nginx-vhost-defaults": "nginx-vhost-defaults",

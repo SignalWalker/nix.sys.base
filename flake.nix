@@ -68,7 +68,7 @@
                   ./nixos-module.nix
                 ];
                 config = {
-                  security.nix-secrets.storage = inputs.secrets;
+                  security.nix-secrets.storage = inputs.ash-secrets + "/base";
                 };
               };
           };
