@@ -56,6 +56,8 @@
 
                   self.nixosModules.kernel
                   self.nixosModules.util
+
+                  inputs.nix-secrets.nixosModules.default
                   self.nixosModules.secrets
 
                   ./nixos-module.nix
