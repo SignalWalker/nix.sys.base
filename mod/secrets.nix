@@ -13,6 +13,7 @@
   config = {
     security.nix-secrets = {
       enable = true;
+      storagePath = "/home/ash/.local/share/nix-secrets";
       identityPaths = [
         "/home/ash/.config/nix-secrets/key.txt"
       ];

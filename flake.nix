@@ -23,6 +23,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    ash-secrets = {
+      url = "github:signalwalker/nix.secrets";
+      flake = false;
+    };
+
     # nix-mineral = {
     #   url = "github:cynicsketch/nix-mineral";
     #   flake = false;
@@ -62,6 +67,9 @@
 
                   ./nixos-module.nix
                 ];
+                config = {
+                  security.nix-secrets.storage = inputs.secrets;
+                };
               };
           };
         };
