@@ -34,14 +34,12 @@
           enable = true;
           hideMounts = true;
           directories = [
-            # network
-            "/var/lib/wgautomesh"
-
             # system
             "/var/db/sudo/lectured" # which users have received the lecture sudo outputs on first use
             "/var/lib/nixos"
             ## greeter
             "/var/cache/tuigreet" # last-logged-in user
+
             ## ssh
             "/etc/ssh/authorized_keys.d"
           ];
