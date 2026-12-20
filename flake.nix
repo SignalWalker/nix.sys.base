@@ -18,6 +18,11 @@
       url = "github:SignalWalker/nix.net.wireguard";
     };
 
+    nix-secrets = {
+      url = "git+https://codeberg.org/unnamed-systems/nix-secrets";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # nix-mineral = {
     #   url = "github:cynicsketch/nix-mineral";
     #   flake = false;
@@ -40,6 +45,7 @@
             btrfsRoot = import ./mod/btrfs-root.nix;
             impermanence = import ./mod/impermanence.nix;
             tuigreet = import ./mod/tuigreet.nix;
+            secrets = import ./mod/secrets.nix;
             default =
               { ... }:
               {
@@ -50,6 +56,7 @@
 
                   self.nixosModules.kernel
                   self.nixosModules.util
+                  self.nixosModules.secrets
 
                   ./nixos-module.nix
                 ];

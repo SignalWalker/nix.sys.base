@@ -11,8 +11,14 @@ in
   config = {
     environment.systemPackages = [ pkgs.wireguard-tools ];
 
-    age.secrets = {
-      gossipSecret.file = ./wireguard/gossipSecret.age;
+    security.nix-secrets.secrets = {
+      "wireguard/gossipSecret" = {
+        recipients = [
+          "artemis"
+          "terra"
+          "hermes"
+        ];
+      };
     };
 
     services.wgautomesh = {
