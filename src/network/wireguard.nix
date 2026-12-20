@@ -13,6 +13,7 @@ in
 
     security.nix-secrets.secrets = {
       "base/wireguard/gossipSecret" = {
+        generator = "wireguard";
         recipients = [
           "artemis"
           "terra"
