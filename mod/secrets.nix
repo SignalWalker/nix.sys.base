@@ -9,7 +9,6 @@
   options = { };
   disabledModules = [ ];
   imports = [
-    inputs.nix-secrets.nixosModules.default
   ];
   config = {
     security.nix-secrets = {
