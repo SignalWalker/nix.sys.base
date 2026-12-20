@@ -149,7 +149,7 @@ in
                     label = "boot";
                     type = "EF00";
                     size = "512M";
-                    priority = 0;
+                    priority = 101;
                     content = {
                       type = "filesystem";
                       format = "vfat";
@@ -160,7 +160,7 @@ in
                   luks = {
                     size = "100%";
                     label = "luks";
-                    priority = 1;
+                    priority = 1000;
                     content = {
                       type = "luks";
                       name = "crypt-main";
