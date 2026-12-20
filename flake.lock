@@ -19,11 +19,11 @@
     "ash-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797748053,
-        "narHash": "sha256-HqLp0zdpEIlCCfAUgK0Sm+NwfA3MDNyx5Ug7fXDbALg=",
+        "lastModified": 1797796086,
+        "narHash": "sha256-NEY/VR3HCg9MXm6h9vq0VB8ws2EiSoHP1w4840qRlGY=",
         "owner": "signalwalker",
         "repo": "nix.secrets",
-        "rev": "389413ccb3653d4ec64803b4bc661a8639c092cf",
+        "rev": "4943d9bcc7190879cb8636a12c86ced3073931e3",
         "type": "github"
       },
       "original": {
