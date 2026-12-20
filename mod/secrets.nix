@@ -13,7 +13,7 @@
   config = {
     security.nix-secrets = {
       enable = true;
-      identityFiles = [
+      identityPaths = [
         "/home/ash/.config/nix-secrets/key.txt"
       ];
       recipientAliases = {
