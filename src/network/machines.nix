@@ -295,7 +295,7 @@ in
             };
             "hermes" = {
               wireguard = {
-                publicKey = "M3JCNlkuuhgYFN1I+JxRgBVRYjokfH+yW2PIbZBArho=";
+                publicKey = "S3p0ulEIqBKBEG0mbYQj9sVYj4lTt5vQqmzNsiYeoBo=";
                 allowedIps = genAddrs 3;
                 endpoint = "ashwalker.net:${port}";
               };
