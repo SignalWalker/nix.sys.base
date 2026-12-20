@@ -74,6 +74,26 @@
         "type": "github"
       }
     },
+    "nix-secrets": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797669279,
+        "narHash": "sha256-SNC/EQEOoc4WZL8T+H1Gam3t5uKOcoFQZtNUN6p5hNQ=",
+        "ref": "refs/heads/master",
+        "rev": "7f59b79da8cba39b8b61d0e96d222ad1d721924d",
+        "revCount": 489,
+        "type": "git",
+        "url": "https://codeberg.org/unnamed-systems/nix-secrets"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/unnamed-systems/nix-secrets"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797460341,
@@ -95,6 +115,7 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "nginx-vhost-defaults": "nginx-vhost-defaults",
+        "nix-secrets": "nix-secrets",
         "nixpkgs": "nixpkgs",
         "wireguard-networks": "wireguard-networks"
       }
