@@ -28,6 +28,10 @@
       flake = false;
     };
 
+    impermanence = {
+      url = "github:nix-community/impermanence";
+    };
+
     # nix-mineral = {
     #   url = "github:cynicsketch/nix-mineral";
     #   flake = false;
@@ -48,10 +52,11 @@
             kernel = import ./mod/kernel.nix;
             util = import ./mod/util.nix;
             btrfsRoot = import ./mod/btrfs-root.nix;
-            impermanence = import ./mod/impermanence.nix;
+            impermanence = (import ./mod/impermanence.nix) inputs;
             tuigreet = import ./mod/tuigreet.nix;
             secrets = import ./mod/secrets.nix;
             postgres = import ./mod/postgres.nix;
+            unbound = import ./mod/unbound.nix;
             default =
               { ... }:
               {

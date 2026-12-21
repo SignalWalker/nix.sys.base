@@ -1,3 +1,4 @@
+baseInputs:
 {
   inputs,
   config,
@@ -22,18 +23,13 @@
         };
       };
     };
-  imports = [ inputs.impermanence.nixosModules.impermanence ];
+  imports = [ baseInputs.impermanence.nixosModules.impermanence ];
   config =
     let
       env = config.environment;
       defaultMnt = env.defaultPersistMountpoint;
     in
     {
-      security.nix-secrets = {
-        identityPaths = [
-          "/persist/nix-secrets/key.txt"
-        ];
-      };
 
       environment.persistence = {
         ${defaultMnt} = {
@@ -45,6 +41,10 @@
             "/var/lib/nixos"
             ## greeter
             "/var/cache/tuigreet" # last-logged-in user
+
+            ## systemd
+            "/var/lib/systemd/coredump"
+            "/var/lib/systemd/timers"
 
             ## ssh
             "/etc/ssh/authorized_keys.d"

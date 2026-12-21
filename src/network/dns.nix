@@ -26,9 +26,6 @@ in
     };
   imports = [ ];
   config = {
-    networking.networkmanager = {
-      dns = "systemd-resolved";
-    };
     services.avahi = {
       enable = true;
       openFirewall = false;
@@ -38,6 +35,10 @@ in
         enable = true;
         userServices = true;
       };
+    };
+
+    networking.networkmanager = lib.mkIf resolved.enable {
+      dns = "systemd-resolved";
     };
     services.resolved = {
       enable = true;
