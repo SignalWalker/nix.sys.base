@@ -29,6 +29,12 @@
       defaultMnt = env.defaultPersistMountpoint;
     in
     {
+      security.nix-secrets = {
+        identityPaths = [
+          "/persist/nix-secrets/key.txt"
+        ];
+      };
+
       environment.persistence = {
         ${defaultMnt} = {
           enable = true;

@@ -51,6 +51,7 @@
             impermanence = import ./mod/impermanence.nix;
             tuigreet = import ./mod/tuigreet.nix;
             secrets = import ./mod/secrets.nix;
+            postgres = import ./mod/postgres.nix;
             default =
               { ... }:
               {
